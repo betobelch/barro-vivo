@@ -1,96 +1,120 @@
-# Barro Vivo
+<div align="center">
 
-Landing page de exemplo para um ateliê de cerâmica fictício em São Paulo. O projeto serve como peça de portfólio: mostra uma página completa de venda de aulas, feita só com HTML e CSS, em um único arquivo.
+# Barro Vivo · Landing page de ateliê de cerâmica
 
-> Barro Vivo é uma marca fictícia criada para demonstração. Preços, textos e planos são inventados, e o endereço, o horário e o WhatsApp do rodapé são placeholders.
+**Página de venda de aulas para um ateliê de cerâmica fictício em São Paulo, feita só com HTML e CSS num único arquivo, com peças e gráfico desenhados em código.**
 
-## O que a página tem
+[![Demo ao vivo](https://img.shields.io/badge/demo-ao%20vivo-1E40AF?style=flat-square)](https://betobelch.github.io/barro-vivo/)
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
+![SVG](https://img.shields.io/badge/SVG-FFB13B?style=flat-square&logo=svg&logoColor=black)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
 
-- **Abertura** com título, chamada para a aula experimental e três peças de cerâmica (vaso, tigela e caneca) desenhadas só com CSS.
+🇧🇷 Português · [🇺🇸 English](README.en.md)
+
+**[Abrir a página](https://betobelch.github.io/barro-vivo/)**
+
+</div>
+
+![Topo da página: "Uma xícara feita por você. Queimada a 1.240 °C.", botão de reserva da aula experimental e um vaso, uma tigela e uma caneca desenhados só com CSS](docs/1-topo.webp)
+
+> Barro Vivo é uma marca fictícia criada para demonstração. Preços, textos e planos são inventados; endereço, horário e WhatsApp do rodapé são placeholders.
+
+## O problema
+
+Ateliês e escolas de ofício vendem uma experiência, não um produto de prateleira. Quem nunca tocou em argila precisa
+entender o que vai fazer, quanto tempo leva, o que leva para casa e quanto custa, antes de reservar. Muitas páginas
+desse tipo usam fotos genéricas de banco de imagem e textos vagos, pesam vários megabytes e não passam a sensação de
+quem entende do assunto.
+
+## A solução
+
+Uma landing page completa, de um arquivo só, que explica a experiência do começo ao fim e conduz para a reserva:
+
+- **Abertura** com a promessa, a chamada para a aula experimental e três peças de cerâmica (vaso, tigela e caneca) desenhadas só com CSS, que escalam com a tela.
 - **Aulas** em três formatos: torno, modelagem manual e esmaltação.
-- **Processo** em cinco etapas, com um gráfico em SVG da curva de queima de esmalte (1.240 °C) e a linha da queima de biscoito (950 °C).
-- **Esmaltes**: celadon, azul cobalto, tenmoku e branco fosco.
-- **Planos** com três opções, uma delas em destaque.
-- **Dúvidas** frequentes.
-- **Reserva** com formulário de demonstração.
-- **Rodapé** com os placeholders de contato.
+- **Processo** em cinco etapas, com um **gráfico em SVG da curva de queima** (biscoito a 950 °C, esmalte a 1.240 °C).
+- **Esmaltes:** celadon, azul cobalto, tenmoku e branco fosco.
+- **Planos** com três opções, uma em destaque, **dúvidas frequentes** e **formulário de reserva**.
+- **Detalhes do ofício de verdade:** temperaturas de queima, retração de cerca de 12% e nomes reais de esmaltes, para a página soar como quem dá a aula.
 
-## Como usar
+| | | |
+|---|---|---|
+| ![As cinco etapas do processo com o gráfico da curva de queima](docs/2-processo.webp) | ![Os três planos, com o do meio em destaque](docs/3-planos.webp) | ![Três telas no celular](docs/4-celular.webp) |
 
-Não há build nem dependências. Escolha uma das opções:
+### Decisões de design
 
-1. Abra o `barro-vivo.html` direto no navegador.
-2. Ou sirva a pasta localmente, por exemplo:
+- **Uma cor forte só:** o azul cobalto aparece no processo, nos botões e no plano em destaque; o resto usa neutros levemente esverdeados.
+- **Peças em CSS**, com larguras em porcentagem e `aspect-ratio`, em vez de fotos: carregam instantaneamente e ficam nítidas em qualquer tela.
+- **Numeração só onde há sequência:** as cinco etapas são uma lista ordenada de verdade.
 
-   ```bash
-   python3 -m http.server 8000
-   ```
+## Tecnologias
 
-   e acesse `http://localhost:8000/barro-vivo.html`.
+HTML semântico, CSS (variáveis, grid, flexbox, `aspect-ratio`), SVG escrito à mão e um script mínimo para o aviso do
+formulário de exemplo. Fontes do Google Fonts (Instrument Serif, Hanken Grotesk e DM Mono), com fontes do sistema
+como reserva.
 
-Para publicar, envie o arquivo para qualquer hospedagem estática. Se quiser que ele seja a página inicial, renomeie para `index.html`.
+## Resultado
 
-As fontes (Instrument Serif, Hanken Grotesk e DM Mono) vêm do Google Fonts por link. Sem internet, a página usa as fontes de reserva do sistema.
+- **No ar** no [GitHub Pages](https://betobelch.github.io/barro-vivo/) e como demo no portfólio [Bit & Traço](https://any.bittracos.workers.dev/demos/barro-vivo/).
+- **Um único arquivo de cerca de 28 KB**, sem nenhuma imagem: toda a ilustração é CSS e SVG.
+- **Acessível:** links e botões com no mínimo 44 px, foco visível no teclado, `<label>` em todos os campos, `aria-label` no gráfico e nas peças, margem lateral mínima de 16 px e rolagem suave só para quem não pediu movimento reduzido.
+- **Responsiva:** layout fluido que vira uma coluna em telas estreitas.
 
-## Estrutura do arquivo
+## Como rodar
 
+Não há build nem dependências. Abra o `index.html` no navegador ou sirva a pasta:
+
+```bash
+python3 -m http.server 8000
+# acesse http://localhost:8000
 ```
-barro-vivo.html
-├── <style>    tokens em :root, depois um bloco de CSS por seção
-├── <body>     abertura, aulas, processo, esmaltes, planos, dúvidas, reserva, rodapé
-└── <script>   só o aviso do formulário de exemplo
-```
 
-## Personalização
+Para publicar, envie o `index.html` para qualquer hospedagem estática.
 
-### Cores e tipografia
+## Como adaptar
 
-Tudo fica nas variáveis do bloco `:root`, no topo do CSS.
+**Cores e tipografia:** tudo fica nas variáveis do `:root`, no topo do CSS. Para mudar a cor principal, altere só `--accent`.
 
 | Variável | Uso |
 | --- | --- |
-| `--accent` | Cor forte da página: seção do processo, botões e plano em destaque |
+| `--accent` | Cor forte: seção do processo, botões e plano em destaque |
 | `--ground` | Fundo da página |
 | `--ink` | Texto principal e rodapé |
 | `--muted` | Texto secundário |
 | `--line` | Linhas e bordas |
-| `--glaze-*` | Cores das peças desenhadas na abertura |
+| `--glaze-*` | Cores das peças da abertura |
 | `--display`, `--body`, `--mono` | Famílias tipográficas |
 
-Para mudar a cor principal, altere só `--accent`.
+**Conteúdo:** os textos estão direto no HTML, um bloco `<section>` por seção. Para trocar de marca, edite o `<title>`,
+a `meta description`, o nome no cabeçalho e no rodapé, os planos e os placeholders do rodapé (`[ENDEREÇO DO ATELIÊ]`,
+`[HORÁRIO DE FUNCIONAMENTO]`, `[WHATSAPP]`).
 
-### Conteúdo
+**Gráfico da queima:** SVG com `viewBox="0 0 580 256"`. Eixo X: 0 a 16 horas, 30,75 px por hora, começando em
+x = 48. Eixo Y: 0 a 1.300 °C, com 0 °C em y = 220 e cerca de 0,138 px por grau. Para mudar a curva, edite os pontos do
+`<polyline>` e do `<polygon>` com essas escalas e mova o marcador do pico.
 
-Os textos estão direto no HTML, uma seção por bloco `<section>`. Para trocar de marca, edite:
+**Formulário:** não envia dados; o script no fim do arquivo cancela o envio e mostra uma mensagem de exemplo. Para uso
+real, troque esse trecho pela chamada ao seu back-end ou a um serviço de formulários.
 
-- o `<title>` e a `meta description`;
-- o nome no cabeçalho e no rodapé;
-- os valores e os itens dos planos;
-- os placeholders do rodapé (`[ENDEREÇO DO ATELIÊ]`, `[HORÁRIO DE FUNCIONAMENTO]`, `[WHATSAPP]`).
+## Estrutura
 
-### Gráfico da queima
-
-O gráfico é um SVG escrito à mão, com `viewBox="0 0 580 256"`. Eixo X: 0 a 16 horas, 30,75 px por hora, começando em x = 48. Eixo Y: 0 a 1.300 °C, com 0 °C em y = 220 e cerca de 0,138 px por grau. Para mudar a curva, edite os pontos do `<polyline>` e do `<polygon>` com essas escalas e mova o marcador do pico.
-
-### Formulário
-
-O formulário não envia dados: o script no fim do arquivo cancela o envio e mostra uma mensagem de exemplo. Para uso real, troque esse trecho pela chamada ao seu back-end ou a um serviço de formulários.
-
-## Decisões de design
-
-- **Uma cor forte só.** O azul cobalto aparece na seção do processo, nos botões e no plano em destaque. O resto da página usa tons neutros levemente esverdeados.
-- **Peças em CSS.** O vaso, a tigela e a caneca usam larguras em porcentagem e `aspect-ratio`, então escalam junto com a coluna em qualquer largura de tela.
-- **Detalhes do assunto.** As temperaturas de queima, a retração de cerca de 12% e os nomes dos esmaltes seguem a cerâmica real.
-- **Numeração só onde há sequência.** As cinco etapas do processo são uma lista ordenada de verdade.
-
-## Responsividade e acessibilidade
-
-- Layout fluido com flexbox e grid, que quebra em uma coluna em telas estreitas.
-- Margem lateral mínima de 16 px em qualquer largura.
-- Links e botões com altura mínima de 44 px.
-- Foco visível no teclado, rótulos (`<label>`) em todos os campos e `aria-label` no gráfico e nas peças.
-- A rolagem suave só é ativada quando o usuário não pediu movimento reduzido.
+```
+index.html
+├── <style>    tokens em :root, depois um bloco de CSS por seção
+├── <body>     abertura, aulas, processo, esmaltes, planos, dúvidas, reserva, rodapé
+└── <script>   só o aviso do formulário de exemplo
+docs/          capturas de tela
+```
 
 ## Licença
 
-[Defina a licença do projeto aqui.]
+[MIT](LICENSE). A marca Barro Vivo é fictícia.
+
+---
+
+<div align="center">
+
+Feito por **Roberto Belchior** · [Bit & Traço](https://any.bittracos.workers.dev)
+
+</div>
